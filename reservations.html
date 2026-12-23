@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Restoran - My Reservations</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="restaurant table reservation history, booking status" name="keywords">
+    <meta content="View and manage your table reservations at Restoran." name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        /* ── Reservation Card ── */
+        .reservation-card {
+            background: #fff;
+            border: 1px solid #e8ecf0;
+            border-left: 4px solid var(--primary, #FEA116);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            transition: box-shadow .25s, transform .25s;
+        }
+        .reservation-card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,.12);
+            transform: translateY(-2px);
+        }
+
+        /* Status badges */
+        .res-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+        .res-badge-confirmed  { background: #d4edda; color: #155724; }
+        .res-badge-pending    { background: #fff3cd; color: #856404; }
+        .res-badge-cancelled  { background: #f8d7da; color: #721c24; }
+
+        /* Info row */
+        .res-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem 1.5rem;
+            margin-top: .6rem;
+            font-size: .88rem;
+            color: #6c757d;
+        }
+        .res-meta i { color: var(--primary, #FEA116); width: 16px; }
+
+        /* Admin table */
+        .admin-res-table th { background: #0f172b; color: #fff; }
+        .admin-res-table td { vertical-align: middle; font-size: .9rem; }
+
+        /* Empty state */
+        .empty-state { padding: 4rem 2rem; text-align: center; color: #adb5bd; }
+        .empty-state i { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+
+        /* Login gate */
+        .login-gate { max-width: 480px; margin: 0 auto; }
+
+        /* Guest search divider */
+        .auth-divider { position:relative; text-align:center; margin: 1rem 0; }
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0; right: 0;
+            height: 1px;
+            background: #dee2e6;
+        }
+        .auth-divider span {
+            position: relative;
+            background: #fff;
+            padding: 0 .75rem;
+            color: #6c757d;
+            font-size: .85rem;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-xxl bg-white p-0">
+
+    <!-- Cinematic Splash Intro -->
+    <div id="splash-intro">
+        <div class="splash-particles">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+        <div class="splash-streak"></div>
+        <i class="fa fa-utensils splash-icon"></i>
+        <div class="splash-brand">Restoran</div>
+        <div class="splash-tagline">Fine Dining</div>
+    </div>
+    <!-- Splash Intro End -->
+
+
+    <!-- Navbar & Hero Start -->
+    <div class="container-xxl position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="text-primary m-0"><i class="fa fa-utensils me-3"></i>Restoran</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0 pe-4">
+                    <a href="index.html"      class="nav-item nav-link">Home</a>
+                    <a href="about.html"      class="nav-item nav-link">About</a>
+                    <a href="service.html"    class="nav-item nav-link">Service</a>
+                    <a href="menu.html"       class="nav-item nav-link">Menu</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu m-0">
+                            <a href="booking.html"     class="dropdown-item">Booking</a>
+                            <a href="reservations.html" class="dropdown-item active">My Reservations</a>
+                            <a href="orders.html" class="dropdown-item">My Orders</a>
+                            <a href="team.html" class="dropdown-item">Our Team</a>
+                            <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                        </div>
+                    </div>
+                    <a href="contact.html"  class="nav-item nav-link">Contact</a>
+                    <a href="feedback.html" class="nav-item nav-link">Feedback</a>
+                </div>
+                <a href="booking.html" class="btn btn-primary py-2 px-4">Book A Table</a>
+            </div>
+        </nav>
+
+        <div class="container-xxl py-5 bg-dark hero-header mb-5">
+            <div class="container text-center my-5 pt-5 pb-4">
+                <h1 class="display-3 text-white mb-3 animated slideInDown" id="heroTitle">My Reservations</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Reservations</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar & Hero End -->
+
+
+    <!-- Main Content -->
+    <div class="container-xxl py-5">
+        <div class="container">
+
+            <!-- 1. NOT LOGGED IN: Guest Lookup -->
+            <div id="guestSection" style="display:none;">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 wow fadeInUp login-gate" data-wow-delay="0.1s">
+                        <div class="p-5 rounded shadow text-center border bg-light">
+                            <i class="fas fa-calendar-check fa-4x text-primary mb-4"></i>
+                            <h2 class="mb-3">Find Your Reservation</h2>
+                            <p class="text-muted mb-4">Enter the email address you used when booking your table to view your reservations.</p>
+
+                            <form id="guestResearchForm">
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="guestEmail" placeholder="name@example.com" required>
+                                    <label for="guestEmail">Email Address</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-3 mb-3">
+                                    <i class="fas fa-search me-2"></i>Find My Reservations
+                                </button>
+                            </form>
+
+                            <div class="auth-divider my-4"><span>OR</span></div>
+                            <p class="mb-0">Have an account? <a href="login.html" class="text-primary fw-bold">Login</a> to view your reservations automatically.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. CUSTOMER: My Reservations -->
+            <div id="customerSection" style="display:none;">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h5 class="section-title ff-secondary text-center text-primary fw-normal">Your History</h5>
+                    <h1 class="mb-5" id="customerSectionTitle">My Reservations</h1>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-9" id="reservationsListContainer">
+                        <!-- Reservation cards injected here -->
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="booking.html" class="btn btn-outline-primary py-2 px-4">
+                        <i class="fas fa-plus me-2"></i>Book Another Table
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. ADMIN: All Reservations Table -->
+            <div id="adminSection" style="display:none;">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h5 class="section-title ff-secondary text-center text-primary fw-normal">Restoran Admin</h5>
+                    <h1 class="mb-5">All Table Reservations</h1>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle admin-res-table rounded overflow-hidden">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>People</th>
+                                        <th>Special Request</th>
+                                        <th>Booked On</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminResTableBody">
+                                    <tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin text-primary"></i></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Main Content End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Company</h4>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                    <a class="btn btn-link" href="booking.html">Reservation</a>
+                    <a class="btn btn-link" href="">Privacy Policy</a>
+                    <a class="btn btn-link" href="">Terms &amp; Condition</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Contact</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Opening</h4>
+                    <h5 class="text-light fw-normal">Monday - Saturday</h5>
+                    <p>09AM - 09PM</p>
+                    <h5 class="text-light fw-normal">Sunday</h5>
+                    <p>10AM - 08PM</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">Newsletter</h4>
+                    <p>Subscribe to get the latest menu updates, special offers and exclusive event invitations.</p>
+                    <div class="position-relative mx-auto" style="max-width:400px;">
+                        <input class="form-control border-primary w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="#">Restoran</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <div class="footer-menu">
+                            <a href="index.html">Home</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+</div>
+
+
+<!-- JavaScript Libraries -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/order.js"></script>
+
+<!-- Page-specific Script -->
+<script>
+(function ($) {
+    'use strict';
+
+    var API_BASE_URL   = 'http://localhost:8080/api';
+    var SESSION_KEY    = 'restoran_session';
+    var selectedEmail  = null;
+
+    /* ── Helper: escape HTML ── */
+    function esc(str) {
+        var d = document.createElement('div');
+        d.appendChild(document.createTextNode(str || ''));
+        return d.innerHTML;
+    }
+
+    /* ── Helper: format date ── */
+    function fmt(dt) {
+        if (!dt) return '—';
+        return new Date(dt).toLocaleDateString('en-IN', {
+            day: 'numeric', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+    }
+
+    /* ── Build a customer-facing reservation card ── */
+    function buildCard(r) {
+        var bookedOn = fmt(r.createdAt);
+        var badge    = '<span class="res-badge res-badge-confirmed"><i class="fas fa-check-circle me-1"></i>Confirmed</span>';
+
+        return $(
+            '<div class="reservation-card wow fadeInUp" data-wow-delay="0.1s">' +
+                '<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start">' +
+                    '<div>' +
+                        '<h5 class="mb-1 text-primary"><i class="fas fa-concierge-bell me-2"></i>Table for ' + (r.numberOfPeople || '—') + '</h5>' +
+                        '<div class="res-meta">' +
+                            '<span><i class="far fa-calendar-alt"></i> ' + esc(r.dateTime || '—') + '</span>' +
+                            '<span><i class="far fa-user"></i> ' + esc(r.name) + '</span>' +
+                            '<span><i class="far fa-envelope"></i> ' + esc(r.email) + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="mt-2 mt-sm-0">' + badge + '</div>' +
+                '</div>' +
+                (r.specialRequest
+                    ? '<div class="mt-3 ps-3 border-start border-primary">' +
+                          '<small class="text-muted"><i class="fas fa-comment-dots me-1 text-primary"></i><strong>Special Request:</strong> ' + esc(r.specialRequest) + '</small>' +
+                      '</div>'
+                    : '') +
+                '<div class="mt-3 text-end">' +
+                    '<small class="text-muted"><i class="far fa-clock me-1"></i>Booked on ' + bookedOn + '</small>' +
+                '</div>' +
+            '</div>'
+        );
+    }
+
+    /* ── Load customer reservations ── */
+    function loadCustomerReservations(email) {
+        var $c = $('#reservationsListContainer');
+        $c.html('<div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-3x text-primary"></i></div>');
+
+        fetch(API_BASE_URL + '/reservations/customer/' + encodeURIComponent(email))
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                $c.empty();
+                if (!data || data.length === 0) {
+                    $c.html(
+                        '<div class="empty-state border rounded bg-light">' +
+                            '<i class="fas fa-calendar-times text-muted"></i>' +
+                            '<h4>No reservations found</h4>' +
+                            '<p>You haven\'t made any table bookings with this email yet.</p>' +
+                            '<a href="booking.html" class="btn btn-primary py-2 px-4 mt-2">Book A Table</a>' +
+                        '</div>'
+                    );
+                    return;
+                }
+                data.forEach(function (r) { $c.append(buildCard(r)); });
+            })
+            .catch(function (err) {
+                console.error('Error fetching reservations:', err);
+                $c.html('<div class="alert alert-danger text-center"><i class="fas fa-exclamation-triangle me-2"></i>Could not load reservations. Please check your network connection.</div>');
+            });
+    }
+
+    /* ── Load ALL reservations for admin ── */
+    function loadAdminReservations() {
+        var $tbody = $('#adminResTableBody');
+        $tbody.html('<tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin text-primary fa-2x"></i></td></tr>');
+
+        fetch(API_BASE_URL + '/reservations')
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                $tbody.empty();
+                if (!data || data.length === 0) {
+                    $tbody.html('<tr><td colspan="7" class="text-center text-muted py-4">No reservations yet.</td></tr>');
+                    return;
+                }
+                data.forEach(function (r, idx) {
+                    $tbody.append(
+                        '<tr>' +
+                            '<td>' + (idx + 1) + '</td>' +
+                            '<td><strong>' + esc(r.name) + '</strong></td>' +
+                            '<td>' + esc(r.email) + '</td>' +
+                            '<td><i class="fas fa-calendar-alt text-primary me-1"></i>' + esc(r.dateTime || '—') + '</td>' +
+                            '<td><span class="badge bg-primary rounded-pill">' + (r.numberOfPeople || '—') + ' ppl</span></td>' +
+                            '<td>' + (r.specialRequest ? '<em>' + esc(r.specialRequest) + '</em>' : '<span class="text-muted">—</span>') + '</td>' +
+                            '<td><small>' + fmt(r.createdAt) + '</small></td>' +
+                        '</tr>'
+                    );
+                });
+            })
+            .catch(function (err) {
+                console.error('Error fetching admin reservations:', err);
+                $tbody.html('<tr><td colspan="7" class="alert alert-danger text-center">Failed to load reservations.</td></tr>');
+            });
+    }
+
+    /* ── Init ── */
+    function init() {
+        var session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+
+        if (session) {
+            if (session.role === 'admin') {
+                $('#heroTitle').text('All Reservations');
+                $('#adminSection').show();
+                $('#customerSection').hide();
+                $('#guestSection').hide();
+                loadAdminReservations();
+                return;
+            }
+
+            // Customer with a valid email in session
+            if (session.email) {
+                $('#heroTitle').text('My Reservations');
+                $('#customerSectionTitle').text('My Reservations');
+                $('#customerSection').show();
+                $('#adminSection').hide();
+                $('#guestSection').hide();
+                loadCustomerReservations(session.email);
+                return;
+            }
+
+            // Session exists but email is missing (e.g. old session format)
+            // Pre-fill the guest form if we know the name at least
+            if (session.name) {
+                $('#guestEmail').attr('placeholder', 'Enter the email you used to book');
+            }
+        }
+
+        // No valid session or missing email — show guest lookup
+        if (selectedEmail) {
+            $('#heroTitle').text('Reservations');
+            $('#customerSectionTitle').text('Reservations for: ' + selectedEmail);
+            $('#customerSection').show();
+            $('#adminSection').hide();
+            $('#guestSection').hide();
+            loadCustomerReservations(selectedEmail);
+        } else {
+            $('#heroTitle').text('Find Your Reservations');
+            $('#guestSection').show();
+            $('#customerSection').hide();
+            $('#adminSection').hide();
+        }
+    }
+
+    /* ── Guest email lookup ── */
+    $('#guestResearchForm').on('submit', function (e) {
+        e.preventDefault();
+        var email = $('#guestEmail').val().trim();
+        if (email) {
+            selectedEmail = email;
+            init();
+        }
+    });
+
+    $(document).ready(function () { init(); });
+
+})(jQuery);
+</script>
+</body>
+</html>
